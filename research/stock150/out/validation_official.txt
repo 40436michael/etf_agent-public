@@ -1,0 +1,51 @@
+twse 2330 202610 (largest weight; last month): 15 days compared, max |diff| 0.000%
+twse 1303 202610 (top 1y performer; last month): 15 days compared, max |diff| 0.000%
+twse 6669 202609 (9/2 stock split (1:2.98)): 20 days compared, max |diff| 0.000%
+twse 2603 202606 (large cash dividend 6/17): 21 days compared, max |diff| 0.000%
+twse 7769 202511 (Yahoo 11/27 move +10.9% > limit): 2 days compared, max |diff| 0.000%
+    TPEx->TWSE transfer listing on 2025-11-27 (official row marked X = no price comparison); Yahoo pre-11/27 bars are TPEx trades
+twse 7769 202512 (first full month on TWSE after transfer from TPEx 11/27): 22 days compared, max |diff| 0.000%
+twse 2884 202511 (Yahoo zero-volume flat bar 11/05): 19 days compared, max |diff| 0.000%
+    2025-11-05 in Yahoo but not official (close 30.30, vol 0)
+twse 2207 202512 (Yahoo zero-volume flat bar 12/18): 21 days compared, max |diff| 0.000%
+    2025-12-18 in Yahoo but not official (close 585.00, vol 0)
+twse 3665 202606 (Yahoo zero-volume flat bar 6/10): 20 days compared, max |diff| 0.000%
+    2026-06-10 in Yahoo but not official (close 2155.00, vol 0)
+tpex 5274 202610 (TPEx #1; last month): 15 days compared, max |diff| 0.000%
+tpex 4991 202511 (neighbouring month of the 4991 glitch): 20 days compared, max |diff| 0.000%
+tpex 4991 202512 (Yahoo fractional prices before 12/22, +11.3% jump): 22 days compared, max |diff| 1.292%
+    2025-12-15 Yahoo 180.14 vs official 182.5 (-1.29%) -> patched
+    2025-12-16 Yahoo 180.63 vs official 183.0 (-1.29%) -> patched
+    2025-12-17 Yahoo 180.14 vs official 182.5 (-1.29%) -> patched
+    2025-12-18 Yahoo 176.19 vs official 178.5 (-1.29%) -> patched
+    2025-12-19 Yahoo 190.01 vs official 192.5 (-1.29%) -> patched
+tpex 7828 202604 (listing date (emerging board before)): 7 days compared, max |diff| 0.000%
+    2026-04-01 in Yahoo but not official (close 1300.00, vol 518940)
+    2026-04-02 in Yahoo but not official (close 1270.00, vol 212483)
+    2026-04-07 in Yahoo but not official (close 1320.00, vol 304568)
+    2026-04-08 in Yahoo but not official (close 1400.00, vol 414843)
+    2026-04-09 in Yahoo but not official (close 1415.00, vol 413832)
+    2026-04-10 in Yahoo but not official (close 1395.00, vol 419697)
+    2026-04-13 in Yahoo but not official (close 1325.00, vol 784155)
+    2026-04-14 in Yahoo but not official (close 1315.00, vol 379675)
+    2026-04-15 in Yahoo but not official (close 1325.00, vol 266646)
+    2026-04-16 in Yahoo but not official (close 1375.00, vol 418286)
+    2026-04-17 in Yahoo but not official (close 1430.00, vol 686696)
+    2026-04-20 in Yahoo but not official (close 1740.00, vol 932596)
+    2026-04-21 in Yahoo but not official (close 1620.00, vol 831419)
+tpex 3491 202607 (Yahoo zero-volume flat bar 7/15): 21 days compared, max |diff| 0.000%
+    2026-07-15 in Yahoo but not official (close 1195.00, vol 0)
+tpex 8932 202603 (par-value split, suspension 2/25-3/6): 17 days compared, max |diff| 0.000%
+    2026-03-02 in Yahoo but not official (close 83.67, vol 0)
+    2026-03-03 in Yahoo but not official (close 83.67, vol 0)
+    2026-03-04 in Yahoo but not official (close 83.67, vol 0)
+    2026-03-05 in Yahoo but not official (close 83.67, vol 0)
+    2026-03-06 in Yahoo but not official (close 83.67, vol 0)
+tpex 3718 202609 (new holding company listed 9/3): 18 days compared, max |diff| 0.000%
+MFI94U 202510: 114/10/29=64,289.65; 114/10/30=64,273.28; 114/10/31=64,150.19
+MFI94U 202512: 114/12/29=65,558.49; 114/12/30=65,322.39; 114/12/31=65,905.98
+MFI94U 202610: 115/10/20=107,046.57; 115/10/21=108,422.07; 115/10/22=106,465.02
+TPEx index 202510: 20 days vs cnyes OTC01, max |diff| 0.0000%
+TPEx index 202603: 22 days vs cnyes OTC01, max |diff| 0.0000%
+TPEx index 202607: 22 days vs cnyes OTC01, max |diff| 0.0000%
+TPEx index 202610: 15 days vs cnyes OTC01, max |diff| 0.0000%

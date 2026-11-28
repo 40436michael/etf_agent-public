@@ -1,0 +1,39 @@
+stocks 150 (AI 90), dates 2024-05-14 .. 2026-10-22, halves at 2025-08-04
+
+== all
+  rank corr of SBL 20d with: flow_f -0.21, flow_t -0.02, mom -0.37
+  flow_f alone                                 IC20 +0.040 (t 1.2); 1st +0.055, 2nd +0.024
+  flow_t alone                                 IC20 +0.031 (t 0.6); 1st +0.018, 2nd +0.046
+  mom alone                                    IC20 +0.086 (t 2.0); 1st +0.075, 2nd +0.098
+  sbl20 alone                                  IC20 -0.106 (t -3.0); 1st -0.116, 2nd -0.095
+  sbl20 net of flows and momentum              IC20 -0.045 (t -1.9); 1st -0.053, 2nd -0.037
+                                               IC5 -0.024 (t -1.4)
+  sbl5 net of flows and momentum               IC20 -0.028 (t -2.0); 1st -0.030, 2nd -0.027
+                                               IC5 -0.016 (t -0.8)
+  flows+momentum (risk_on weights)             IC20 +0.083 (t 2.0); 1st +0.079, 2nd +0.087
+    - 0.05 z(SBL 20d)                          IC20 +0.090 (t 2.2); 1st +0.090, 2nd +0.090
+    - 0.10 z(SBL 20d)                          IC20 +0.096 (t 2.3); 1st +0.099, 2nd +0.093
+    - 0.15 z(SBL 20d)                          IC20 +0.101 (t 2.5); 1st +0.107, 2nd +0.095
+  flows+momentum (neutral weights)             IC20 +0.077 (t 2.0); 1st +0.079, 2nd +0.074
+    - 0.05 z(SBL 20d)                          IC20 +0.088 (t 2.3); 1st +0.096, 2nd +0.080
+    - 0.10 z(SBL 20d)                          IC20 +0.097 (t 2.6); 1st +0.107, 2nd +0.085
+    - 0.15 z(SBL 20d)                          IC20 +0.103 (t 2.8); 1st +0.116, 2nd +0.089
+
+== AI only
+  rank corr of SBL 20d with: flow_f -0.17, flow_t -0.07, mom -0.34
+  flow_f alone                                 IC20 +0.048 (t 1.6); 1st +0.049, 2nd +0.048
+  flow_t alone                                 IC20 +0.019 (t 0.3); 1st +0.024, 2nd +0.012
+  mom alone                                    IC20 +0.080 (t 1.9); 1st +0.111, 2nd +0.052
+  sbl20 alone                                  IC20 -0.086 (t -2.4); 1st -0.086, 2nd -0.087
+  sbl20 net of flows and momentum              IC20 -0.043 (t -0.9); 1st -0.028, 2nd -0.058
+                                               IC5 -0.016 (t -1.3)
+  sbl5 net of flows and momentum               IC20 -0.032 (t -0.6); 1st -0.014, 2nd -0.049
+                                               IC5 -0.008 (t -0.8)
+  flows+momentum (risk_on weights)             IC20 +0.081 (t 2.2); 1st +0.108, 2nd +0.054
+    - 0.05 z(SBL 20d)                          IC20 +0.089 (t 2.3); 1st +0.115, 2nd +0.063
+    - 0.10 z(SBL 20d)                          IC20 +0.095 (t 2.3); 1st +0.122, 2nd +0.069
+    - 0.15 z(SBL 20d)                          IC20 +0.099 (t 2.3); 1st +0.126, 2nd +0.074
+  flows+momentum (neutral weights)             IC20 +0.075 (t 2.5); 1st +0.094, 2nd +0.057
+    - 0.05 z(SBL 20d)                          IC20 +0.087 (t 2.7); 1st +0.106, 2nd +0.069
+    - 0.10 z(SBL 20d)                          IC20 +0.095 (t 2.7); 1st +0.114, 2nd +0.077
+    - 0.15 z(SBL 20d)                          IC20 +0.099 (t 2.7); 1st +0.117, 2nd +0.082

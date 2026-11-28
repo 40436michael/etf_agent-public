@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+/DataPack/
+research/**/raw/
+.env
+
+# 執行資料、登入工作階段與機密不進 repo
+runs/
+*.log
+run.lock
+portal_profile/
+/Competition_Guidelines/
+.env*
+*.pem
+*.key

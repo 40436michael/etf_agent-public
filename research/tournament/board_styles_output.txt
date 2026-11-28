@@ -1,0 +1,24 @@
+day        teams  TAIEX   median  p90     6th-best day  ours
+2026-10-27    354  +0.12%  -0.31%  +0.00%  +0.08%      -0.59%
+2026-10-28    484  +2.04%  +0.59%  +3.74%  +5.49%      +2.86%
+2026-10-29    341  -1.42%  -1.49%  -0.29%  +0.16%      -2.56%
+
+teams present every day: 330
+cross-sectional Spearman correlation of day returns between days:
+            2026-10-27  2026-10-28  2026-10-29
+2026-10-27        1.00       -0.76        0.61
+2026-10-28       -0.76        1.00       -0.80
+2026-10-29        0.61       -0.80        1.00
+
+top 6 by cum return on 2026-10-29, their day returns (field median in the last row):
+            2026-10-27  2026-10-28  2026-10-29
+TEAM_11748        0.01        4.22       -0.59
+TEAM_11171       -0.88        5.97       -1.52
+TEAM_11968       -0.48        4.81       -1.73
+TEAM_11997       -0.13        3.64       -1.13
+TEAM_11159       -0.17        3.27       -0.93
+TEAM_11808       -0.31        3.52       -1.08
+median  -0.31  +0.59  -1.49
+
+field beta proxy: slope of team day return on TAIEX across days (only teams present every day):
+  median 1.00, p75 1.58, p90 2.02; top-6 teams 1.42, 2.23, 1.93, 1.40, 1.24, 1.36; ours 1.58

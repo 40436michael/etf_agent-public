@@ -1,0 +1,54 @@
+[
+ {
+  "Date": "1151022",
+  "Code": "2317",
+  "Name": "鴻海",
+  "TradeVolume": "26653604",
+  "TradeValue": "6596707385",
+  "OpeningPrice": "249.50",
+  "HighestPrice": "250.50",
+  "LowestPrice": "244.50",
+  "ClosingPrice": "245.00",
+  "Change": "-5.0000",
+  "Transaction": "28047"
+ },
+ {
+  "Date": "1151022",
+  "Code": "2330",
+  "Name": "台積電",
+  "TradeVolume": "29796590",
+  "TradeValue": "71536783195",
+  "OpeningPrice": "2435.00",
+  "HighestPrice": "2435.00",
+  "LowestPrice": "2385.00",
+  "ClosingPrice": "2385.00",
+  "Change": "-35.0000",
+  "Transaction": "291228"
+ },
+ {
+  "Date": "1151022",
+  "Code": "3711",
+  "Name": "日月光投控",
+  "TradeVolume": "17955681",
+  "TradeValue": "12045518329",
+  "OpeningPrice": "690.00",
+  "HighestPrice": "699.00",
+  "LowestPrice": "652.00",
+  "ClosingPrice": "654.00",
+  "Change": "-30.0000",
+  "Transaction": "36700"
+ },
+ {
+  "Date": "1151022",
+  "Code": "00625K",
+  "Name": "富邦上証+R",
+  "TradeVolume": "",
+  "TradeValue": "",
+  "OpeningPrice": "",
+  "HighestPrice": "",
+  "LowestPrice": "",
+  "ClosingPrice": "",
+  "Change": "0.0000",
+  "Transaction": ""
+ }
+]

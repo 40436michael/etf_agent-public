@@ -1,0 +1,48 @@
+
+=== all 150: 150 stocks, IC20 dated 2024-11-22 .. 2026-09-18 (443 days)
+  combo    mean IC20 +0.092 (t 2.3, n 23)
+  current  mean IC20 +0.048 (t 1.8, n 23)
+  group    mean IC20 +0.100 (t 2.9, n 23)
+  mr120    mean IC20 -0.037 (t -1.1, n 23)
+  does a factor's known record predict its next IC20? corr(trailing mean, next IC), every 20th day
+    combo    W20 -0.13 (n 21)  W60 +0.21 (n 19)  W120 -0.40 (n 17)
+    current  W20 -0.10 (n 21)  W60 +0.21 (n 19)  W120 -0.32 (n 17)
+    group    W20 -0.10 (n 21)  W60 +0.13 (n 19)  W120 -0.45 (n 17)
+    mr120    W20 +0.23 (n 21)  W60 +0.25 (n 19)  W120 -0.08 (n 17)
+  timing rules (mean IC20 of the signal actually used; t on every 20th day):
+    W60  combo, switch to mr120 when its record < 0     +0.108 (t 1.8); static combo +0.108; days with record < 0: 23%
+    W60  combo, half mr120 when its record < 0          +0.108 (t 1.8); static combo +0.108; days with record < 0: 23%
+    W60  combo, factor off (IC 0) when its record < 0   +0.096 (t 1.7); static combo +0.108; days with record < 0: 23%
+    W120 combo, switch to mr120 when its record < 0     +0.085 (t 0.9); static combo +0.132; days with record < 0: 9%
+    W120 combo, half mr120 when its record < 0          +0.108 (t 2.0); static combo +0.132; days with record < 0: 9%
+    W120 combo, factor off (IC 0) when its record < 0   +0.098 (t 1.6); static combo +0.132; days with record < 0: 9%
+  combo IC20 by market state on the day (Daniel-Moskowitz):
+    TAIEX 60d return < 0             n  91  combo -0.010  mr120 +0.126
+    TAIEX 60d return >= 0            n 352  combo +0.118  mr120 -0.079
+    TAIEX 60d vol top third          n 141  combo -0.001  mr120 +0.096
+    TAIEX 60d vol bottom two thirds  n 302  combo +0.135  mr120 -0.099
+  by quarter (combo / current / group / mr120): 2024Q4 +0.15/+0.11/+0.08/-0.13; 2025Q1 -0.03/-0.09/+0.09/+0.14; 2025Q2 +0.03/-0.04/+0.08/+0.13; 2025Q3 +0.22/+0.16/+0.20/-0.18; 2025Q4 +0.16/+0.15/+0.12/-0.20; 2026Q1 +0.28/+0.23/+0.22/-0.27; 2026Q2 +0.04/-0.03/+0.11/+0.11; 2026Q3 -0.11/-0.08/-0.10/+0.08
+
+=== AI core + related: 90 stocks, IC20 dated 2024-11-22 .. 2026-09-18 (443 days)
+  combo    mean IC20 +0.060 (t 1.6, n 23)
+  current  mean IC20 +0.039 (t 1.7, n 23)
+  group    mean IC20 +0.052 (t 1.2, n 23)
+  mr120    mean IC20 -0.018 (t -0.7, n 23)
+  does a factor's known record predict its next IC20? corr(trailing mean, next IC), every 20th day
+    combo    W20 -0.31 (n 21)  W60 +0.03 (n 19)  W120 -0.42 (n 17)
+    current  W20 -0.24 (n 21)  W60 -0.01 (n 19)  W120 -0.39 (n 17)
+    group    W20 -0.24 (n 21)  W60 +0.06 (n 19)  W120 -0.41 (n 17)
+    mr120    W20 -0.01 (n 21)  W60 +0.09 (n 19)  W120 -0.19 (n 17)
+  timing rules (mean IC20 of the signal actually used; t on every 20th day):
+    W60  combo, switch to mr120 when its record < 0     +0.100 (t 1.9); static combo +0.068; days with record < 0: 27%
+    W60  combo, half mr120 when its record < 0          +0.084 (t 1.4); static combo +0.068; days with record < 0: 27%
+    W60  combo, factor off (IC 0) when its record < 0   +0.078 (t 1.5); static combo +0.068; days with record < 0: 27%
+    W120 combo, switch to mr120 when its record < 0     +0.057 (t 0.9); static combo +0.085; days with record < 0: 7%
+    W120 combo, half mr120 when its record < 0          +0.071 (t 1.6); static combo +0.085; days with record < 0: 7%
+    W120 combo, factor off (IC 0) when its record < 0   +0.064 (t 1.2); static combo +0.085; days with record < 0: 7%
+  combo IC20 by market state on the day (Daniel-Moskowitz):
+    TAIEX 60d return < 0             n  91  combo -0.012  mr120 +0.078
+    TAIEX 60d return >= 0            n 352  combo +0.079  mr120 -0.043
+    TAIEX 60d vol top third          n 141  combo -0.001  mr120 +0.094
+    TAIEX 60d vol bottom two thirds  n 302  combo +0.088  mr120 -0.070
+  by quarter (combo / current / group / mr120): 2024Q4 +0.12/+0.09/+0.10/-0.12; 2025Q1 -0.04/-0.07/-0.01/+0.13; 2025Q2 +0.04/+0.04/+0.05/+0.06; 2025Q3 +0.12/+0.06/+0.11/-0.08; 2025Q4 +0.16/+0.15/+0.09/-0.19; 2026Q1 +0.26/+0.27/+0.14/-0.27; 2026Q2 -0.06/-0.09/+0.01/+0.16; 2026Q3 -0.10/-0.12/-0.06/+0.11

@@ -1,0 +1,11 @@
+replayed 2025-11-04 .. 2026-10-29: risk_on 139, neutral 72, risk_off 27
+
+ic_150 (214 days with an IC20 and a regime, 2025-11-04 .. 2026-09-18); live momentum weights risk_on 0.25, neutral 0.10, risk_off 0
+  risk_on   n 125 (spells 13)  combo +0.068  current +0.046  group +0.066  mr120 -0.048
+  neutral   n  62 (spells 15)  combo +0.157  current +0.111  group +0.133  mr120 -0.129
+  risk_off  n  27 (spells  5)  combo +0.020  current -0.035  group +0.054  mr120 +0.059
+
+ic_90 (214 days with an IC20 and a regime, 2025-11-04 .. 2026-09-18); live momentum weights risk_on 0.25, neutral 0.10, risk_off 0
+  risk_on   n 125 (spells 13)  combo +0.027  current +0.015  group +0.029  mr120 -0.004
+  neutral   n  62 (spells 15)  combo +0.111  current +0.086  group +0.065  mr120 -0.094
+  risk_off  n  27 (spells  5)  combo +0.042  current +0.014  group +0.044  mr120 +0.023

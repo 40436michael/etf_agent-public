@@ -1,0 +1,6 @@
+{"date": "2026-10-23", "day": null, "is_trading_day": false,
+ "window": {"open": "19:30", "close": "08:55", "is_open": false, "state": "non_trading_day", "opens_at": null, "closes_at": null, "trading_day": null},
+ "prospectus": {"window": {"opens_at": "2026-10-20T18:00:00+08:00", "closes_at": "2026-10-26T23:59:00+08:00", "is_open": true, "state": "open"},
+                "status": "missing", "submitted_at": null, "submission_id": null, "file_name": null, "size_bytes": null, "max_bytes": 5242880},
+ "rehearsal": {"state": "open", "opens_at": "2026-10-23T20:30:00+08:00", "closes_at": "2026-10-26T00:00:00+08:00", "trading_day": "2026-10-27"},
+ "dplan": {"status": "missing", "submitted_at": null, "submission_id": null, "attempts_used": 0, "attempts_remaining": 25}}

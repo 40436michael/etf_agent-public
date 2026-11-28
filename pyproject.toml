@@ -1,0 +1,9 @@
+[project]
+name = "etf-agent"
+version = "0.1.0"
+description = "TEAM_11291 Agent fund manager for the AI CUP 2026 E.SUN contest"
+requires-python = ">=3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

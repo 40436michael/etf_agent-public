@@ -1,0 +1,90 @@
+== 1. Cross-sectional rank IC: past return (lookback L) vs next H-day return ==
+   rebalance every H days; IC = Spearman corr across 41 stocks; t = mean/sd*sqrt(n)
+   H= 5 L=  5  n= 47  meanIC=+0.024  t=+0.82  hit(IC>0)=47%
+   H= 5 L= 21  n= 44  meanIC=+0.005  t=+0.12  hit(IC>0)=57%
+   H= 5 L= 63  n= 36  meanIC=+0.021  t=+0.44  hit(IC>0)=58%
+   H= 5 L=126  n= 23  meanIC=-0.071  t=-0.99  hit(IC>0)=48%
+   H=10 L=  5  n= 23  meanIC=+0.023  t=+0.47  hit(IC>0)=61%
+   H=10 L= 21  n= 22  meanIC=+0.027  t=+0.45  hit(IC>0)=55%
+   H=10 L= 63  n= 18  meanIC=+0.055  t=+0.72  hit(IC>0)=67%
+   H=10 L=126  n= 11  meanIC=-0.035  t=-0.32  hit(IC>0)=45%
+   H=21 L=  5  n= 11  meanIC=+0.035  t=+0.50  hit(IC>0)=55%
+   H=21 L= 21  n= 10  meanIC=-0.009  t=-0.16  hit(IC>0)=50%
+   H=21 L= 63  n=  8  meanIC=-0.018  t=-0.16  hit(IC>0)=50%
+   H=21 L=126  n=  5  meanIC=-0.128  t=-0.86  hit(IC>0)=60%
+
+== 2. Same test split by market regime (TAIEX return over the next H days > 0 or < 0), H=21, L=21 / 63 ==
+   L=21: up-market windows n=36 meanIC=+0.083 | down-market windows n=5 meanIC=-0.012  (overlapping windows; do not read t-stats)
+   L=63: up-market windows n=25 meanIC=+0.099 | down-market windows n=8 meanIC=-0.225  (overlapping windows; do not read t-stats)
+
+== 3. Low-vol vs high-vol tercile (by trailing 60d vol before each episode) ==
+   Mar war selloff              2026-02-26->2026-03-31: TAIEX  -10.4% | EW_all  -10.2% | lowVol   -6.7% | highVol   -9.7% | fin   -8.8% | 2330  -11.8%
+   Apr-May rally                2026-03-31->2026-05-29: TAIEX  +41.0% | EW_all  +54.5% | lowVol   +9.4% | highVol  +83.2% | fin   +9.0% | 2330  +33.8%
+   Jun-Jul drawdown             2026-06-22->2026-07-30: TAIEX  -16.4% | EW_all  -14.0% | lowVol   +0.6% | highVol  -26.7% | fin   -0.0% | 2330  -12.2%
+   Aug-Sep rebound              2026-07-30->2026-09-30: TAIEX  +20.1% | EW_all  +26.9% | lowVol  +12.2% | highVol  +47.9% | fin  +12.5% | 2330  +12.5%
+   Oct correction               2026-10-06->2026-10-22: TAIEX   -7.6% | EW_all   -6.6% | lowVol   +5.7% | highVol  -13.2% | fin   +6.4% | 2330   -7.7%
+   Nov-25 AI scare (vol lb=9d)  2025-11-03->2025-11-21: TAIEX   -6.7% | EW_all   -4.9% | lowVol   -0.6% | highVol   -9.7% | fin   -0.2% | 2330   -8.3%
+
+== 4. Group returns by period (equal-weight within panel group) ==
+group                           Q4-25(10/22起)          Q1-26          Q2-26          Q3-26      Q4-26 QTD             1y
+AI伺服器/ODM/機構                            -3.7%         -11.9%         +51.6%         +18.9%          -4.9%         +43.3% (n=7)
+ASIC/IC設計                              +18.1%          +7.5%        +102.4%          +6.3%         -13.2%        +137.9% (n=3)
+PCB/CCL/載板                             +28.7%         +74.9%        +125.1%         +17.0%          +1.8%        +476.2% (n=4)
+記憶體                                    +78.6%          +6.0%        +129.0%          +0.6%         -17.1%        +258.1% (n=2)
+散熱                                     +28.5%         +31.8%         +26.9%         +36.0%          -8.4%        +167.7% (n=1)
+網通                                     +31.1%         +27.4%         +65.2%         -28.9%          +0.0%         +96.3% (n=1)
+電源                                      -5.6%         +43.3%         +41.3%          -3.1%         -17.5%         +52.9% (n=1)
+被動元件                                   +11.1%          +5.4%        +368.2%         -51.9%          -7.5%        +143.8% (n=1)
+測試設備/介面                                +39.5%         +45.7%         +66.0%          -8.0%          -5.7%        +171.5% (n=2)
+晶圓代工/封測                                +14.7%         +19.8%        +111.7%          +0.1%          -9.9%        +159.3% (n=3)
+金融                                      +7.0%          +1.2%         +30.8%         +14.1%          +7.1%         +72.2% (n=10)
+其他(台塑化/中華電/漢唐/大立光)                      +6.5%          -2.5%         +41.6%         +28.6%          +2.0%         +88.7% (n=4)
+航運(長榮)                                  +4.1%          +5.0%          -7.5%         +29.8%          +8.6%         +42.5% (n=1)
+重電(華城)                                 +27.5%          +2.9%          -1.4%         -10.7%         -11.3%          +2.5% (n=1)
+TAIEX                                   +4.8%          +9.5%         +45.4%          +3.9%          -4.0%         +66.5%
+
+== 5. Beta to TAIEX (daily, 1y) and downside capture on TAIEX down days ==
+   2412 中華電    beta -0.01  downside capture(TAIEX<-2% days) 0.02
+   2886 兆豐金    beta 0.04  downside capture(TAIEX<-2% days) 0.05
+   6505 台塑化    beta 0.08  downside capture(TAIEX<-2% days) 0.36
+   2884 玉山金    beta 0.12  downside capture(TAIEX<-2% days) 0.22
+   2892 第一金    beta 0.13  downside capture(TAIEX<-2% days) 0.10
+   2880 華南金    beta 0.19  downside capture(TAIEX<-2% days) 0.21
+   2603 長榮     beta 0.23  downside capture(TAIEX<-2% days) 0.39
+   2891 中信金    beta 0.33  downside capture(TAIEX<-2% days) 0.30
+   2890 永豐金    beta 0.34  downside capture(TAIEX<-2% days) 0.30
+   2881 富邦金    beta 0.36  downside capture(TAIEX<-2% days) 0.42
+   2887 台新新光金  beta 0.42  downside capture(TAIEX<-2% days) 0.52
+   2882 國泰金    beta 0.44  downside capture(TAIEX<-2% days) 0.60
+   2885 元大金    beta 0.50  downside capture(TAIEX<-2% days) 0.44
+   2382 廣達     beta 0.76  downside capture(TAIEX<-2% days) 0.61
+   2357 華碩     beta 0.79  downside capture(TAIEX<-2% days) 0.81
+   3231 緯創     beta 0.89  downside capture(TAIEX<-2% days) 0.81
+   2356 英業達    beta 0.92  downside capture(TAIEX<-2% days) 0.95
+   3008 大立光    beta 0.97  downside capture(TAIEX<-2% days) 0.98
+   2317 鴻海     beta 0.99  downside capture(TAIEX<-2% days) 1.03
+   2404 漢唐     beta 1.00  downside capture(TAIEX<-2% days) 1.11
+   1519 華城     beta 1.01  downside capture(TAIEX<-2% days) 1.28
+   2330 台積電    beta 1.05  downside capture(TAIEX<-2% days) 0.87
+   2059 川湖     beta 1.12  downside capture(TAIEX<-2% days) 0.95
+   6669 緯穎     beta 1.16  downside capture(TAIEX<-2% days) 1.26
+   2303 聯電     beta 1.24  downside capture(TAIEX<-2% days) 1.39
+   3017 奇鋐     beta 1.25  downside capture(TAIEX<-2% days) 1.32
+   7769 鴻勁     beta 1.31  downside capture(TAIEX<-2% days) 1.49
+   5274 信驊     beta 1.38  downside capture(TAIEX<-2% days) 1.39
+   8046 南電     beta 1.44  downside capture(TAIEX<-2% days) 1.61
+   2345 智邦     beta 1.51  downside capture(TAIEX<-2% days) 1.51
+   1303 南亞     beta 1.52  downside capture(TAIEX<-2% days) 2.01
+   3661 世芯-KY  beta 1.53  downside capture(TAIEX<-2% days) 1.81
+   2360 致茂     beta 1.55  downside capture(TAIEX<-2% days) 1.90
+   2454 聯發科    beta 1.56  downside capture(TAIEX<-2% days) 1.62
+   2383 台光電    beta 1.65  downside capture(TAIEX<-2% days) 1.66
+   2344 華邦電    beta 1.66  downside capture(TAIEX<-2% days) 1.87
+   2308 台達電    beta 1.67  downside capture(TAIEX<-2% days) 1.83
+   2327 國巨     beta 1.67  downside capture(TAIEX<-2% days) 1.65
+   3711 日月光投控  beta 1.74  downside capture(TAIEX<-2% days) 1.74
+   2408 南亞科    beta 1.83  downside capture(TAIEX<-2% days) 2.20
+   3037 欣興     beta 1.83  downside capture(TAIEX<-2% days) 2.11
+
+== 6. Contest-length (24d) windows: cross-sectional dispersion ==
+   median cross-sectional sd of 24d returns: 17.3%  (min 9.9%, max 32.3%)

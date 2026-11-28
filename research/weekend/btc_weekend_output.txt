@@ -1,0 +1,23 @@
+Mondays after a plain Fri-Mon weekend with BTC hourly data: 82 (2024-11-04..2026-10-19)
+BTC weekend move, Fri 21:00 UTC to Sun 21:00 UTC: median |move| 0.83%, beyond ±3%: 10% of weekends
+
+Monday open gap (priced before any trade): Friday TSM ADR + SOX explain R² 0.43
+  BTC to Sunday 19:00 TPE: corr +0.11 (t 1.0); with Friday's US moves taken out +0.11 (t 1.0)
+  BTC to Monday 05:00 TPE: corr +0.17 (t 1.5); with Friday's US moves taken out +0.13 (t 1.1)
+  BTC weekend <= -3%   n=  6  mean +0.01%  residual -0.19%
+  BTC within ±3%       n= 74  mean +0.13%  residual +0.01%
+  BTC weekend >= +3%   n=  2  mean +0.14%  residual +0.10%
+
+Monday VWAP proxy -> Monday close (tradable): Friday TSM ADR + SOX explain R² 0.05
+  BTC to Sunday 19:00 TPE: corr +0.16 (t 1.5); with Friday's US moves taken out +0.18 (t 1.6)
+  BTC to Monday 05:00 TPE: corr +0.18 (t 1.6); with Friday's US moves taken out +0.18 (t 1.6)
+  BTC weekend <= -3%   n=  6  mean -0.06%  residual -0.06%
+  BTC within ±3%       n= 74  mean +0.01%  residual +0.01%
+  BTC weekend >= +3%   n=  2  mean -0.02%  residual -0.05%
+
+Monday VWAP proxy -> Tuesday close (tradable): Friday TSM ADR + SOX explain R² 0.00
+  BTC to Sunday 19:00 TPE: corr -0.10 (t -0.9); with Friday's US moves taken out -0.10 (t -0.9)
+  BTC to Monday 05:00 TPE: corr -0.07 (t -0.6); with Friday's US moves taken out -0.07 (t -0.6)
+  BTC weekend <= -3%   n=  6  mean +0.75%  residual +0.39%
+  BTC within ±3%       n= 74  mean +0.34%  residual -0.01%
+  BTC weekend >= +3%   n=  2  mean -0.42%  residual -0.75%

@@ -1,0 +1,42 @@
+[
+ {
+  "Date": "1151022",
+  "SecuritiesCompanyCode": "3529",
+  "CompanyName": "力旺",
+  "Close": "2485.00",
+  "Change": "-105.00 ",
+  "Open": "2665.00",
+  "High": "2665.00",
+  "Low": "2470.00",
+  "Average": "2544.12",
+  "TradingShares": "863633",
+  "TransactionAmount": "2197184085",
+  "TransactionNumber": "4910",
+  "LatestBidPrice": "2480.00",
+  "LatesAskPrice": "2485.00",
+  "Capitals": "74686492",
+  "NextReferencePrice": "2485.00",
+  "NextLimitUp": "2730.00",
+  "NextLimitDown": "2240.00"
+ },
+ {
+  "Date": "1151022",
+  "SecuritiesCompanyCode": "5274",
+  "CompanyName": "信驊",
+  "Close": "16010.00",
+  "Change": "-505.00 ",
+  "Open": "16790.00",
+  "High": "17000.00",
+  "Low": "15800.00",
+  "Average": "16299.41",
+  "TradingShares": "277570",
+  "TransactionAmount": "4524227688",
+  "TransactionNumber": "5454",
+  "LatestBidPrice": "16010.00",
+  "LatesAskPrice": "16015.00",
+  "Capitals": "41582953",
+  "NextReferencePrice": "16010.00",
+  "NextLimitUp": "17610.00",
+  "NextLimitDown": "14410.00"
+ }
+]

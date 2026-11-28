@@ -1,0 +1,139 @@
+# 策略參數（設計文件 §5.4、§6.2–6.7）；Plan 2 用到的預算與觸發也放這裡，數字只寫一處
+version: "v2.4"
+tsmc_code: "2330"
+holdings_target: {min: 21, max: 24}
+add_cap: {default: 0.09, "2330": 0.235}
+passive_trim_to: {default: 0.09, "2330": 0.24}
+near_cap_flag: {default: 0.095, "2330": 0.245}
+high_vol: {vol20: 0.60, cap: 0.04}
+cash_buffer: {floor_min: 0.015, floor_trade_mult: 0.10, ceil_max: 0.23, ceil_trade_mult: 0.10}
+cash_band_halfwidth: 0.03
+top10_min: 0.65
+theme_group_cap: {default: 0.20, risk_off: 0.15}
+liquidity: {any_min_ntd: 100000000, core_min_ntd: 300000000, core_weight: 0.03}
+min_hold_days: 5
+no_trade_band: {abs: 0.015, rel: 0.20}      # §6.4 的「1.5–2 個百分點」取 1.5
+partial_move: 0.5
+last_days_no_rebalance: 3
+regime_change_turnover: 0.25
+event_day_turnover: 0.12
+event_days: [2026-11-10, 2026-11-13, 2026-11-18]   # 營收公布截止、MSCI 公布後、NVIDIA 財報後的交易日
+regimes:
+  risk_on:  {tsmc: [0.18, 0.20], cash: [0.015, 0.03], beta: [1.15, 1.25], ai_min: 0.80, high_beta_cap: 0.45, defensive_min: 0.00, turnover: 0.15, stance: aggressive}
+  neutral:  {tsmc: [0.20, 0.22], cash: [0.02, 0.05],  beta: [1.00, 1.20], ai_min: 0.70, high_beta_cap: 0.35, defensive_min: 0.05, turnover: 0.12, stance: neutral}
+  risk_off: {tsmc: [0.22, 0.24], cash: [0.08, 0.15],  beta: [0.80, 1.00], ai_min: 0.55, high_beta_cap: 0.20, defensive_min: 0.15, turnover: 0.12, stance: defensive}
+high_beta_threshold: 1.5        # 一年 beta 原值
+defensive_beta_max: 0.5
+beta_shrink: 0.67               # 收縮後 = 0.67 × 原值 + 0.33
+regime_score:
+  thresholds: {risk_on: 2, risk_off: -3}
+  exit_at: {risk_off: 0, risk_on: 0}
+  cooldown_days: 2
+  cooldown_override: {taiex_abs: 0.03, sox_abs: 0.05}
+  taiex_trend: {ma: 20, slope_days: 5}
+  otc_5d: {up: 0.02, down: -0.05}
+  volatility: {low_pct: 0.50, high_pct: 0.80, rising_days: 5}
+  foreign_fx: {sell_pct: 0.20, twd_weak: 0.01}
+  sox_5d: {up: 0.03, down: -0.05}
+  breadth_5d: {up: 0.60, down: 0.40}
+factor_weights:
+  revenue:      {risk_on: 0.40, neutral: 0.45, risk_off: 0.50}
+  flow_trust:   {risk_on: 0.15, neutral: 0.20, risk_off: 0.20}
+  flow_foreign: {risk_on: 0.10, neutral: 0.15, risk_off: 0.15}
+  momentum_mid: {risk_on: 0.20, neutral: 0.05, risk_off: 0.00}
+  catalyst:     {risk_on: 0.10, neutral: 0.10, risk_off: 0.10}
+  # 借券賣出（研究 2026-10-31：IC −0.105，t −3.0）：11/2 起 0.05，偏多、中性從動能讓出（兩者重疊最多，排名相關 −0.37），
+  # 偏空從外資讓出（偏空的動能本來就是 0）；每天的分數記在 runs/<日>/<輪>/sbl.json
+  sbl_short:    {risk_on: 0.05, neutral: 0.05, risk_off: 0.05}
+revenue_subweights: {sue: 0.35, yoy3m: 0.15, accel: 0.35, high12: 0.15}
+# §6.3 財報季：從 revenue 撥 weight 給季報 EPS 的標準化未預期盈餘（季節性隨機漫步：與去年同季的差 ÷ 過去 history
+# 季這個差的標準差，至少 min_history 季）；AI 股裡至少 min_reported 檔已公布才撥，否則權重留在 revenue
+# fetch_from：從這天起每天抓季報 EPS，並記下各公司第一次出現的時間（history/events.csv）；權重仍從 from 起才生效
+earnings_surprise: {from: 2026-11-01, to: 2026-11-16, weight: 0.10, quarter: [2026, 3], history: 8, min_history: 4,
+                    min_reported: 5, fetch_from: 2026-10-26}
+revenue_months: 25
+revenue_available_day: 11       # 第 m 月營收從 m+1 月 11 日起所有股票都用（法定 10 日前公布）；1–10 日已公布的先用（11/1 起）
+earnings_season: {from: 2026-11-01, to: 2026-11-16, weight_from_revenue: 0.10}   # Plan 2
+flow: {window: 10, adv_window: 20, foreign_top_n_listed: 50}
+sbl: {window: 20, min_days: 16}          # 借券賣出：as-of 前一日為止 20 個交易日的合計 ÷ 同期日均量，至少 16 天有資料
+# blend_20d：動能因子混入 20 日報酬的比重（0 = 只用 60 日跳過 5 日）；10/27 研究：20 日報酬在 150 檔對未來 20 日
+# 有預測力（rank IC +0.054，t 2.6），60 日跳 5 日不顯著（docs/research/kaggle-hf-references-2026-10-27.md）；
+# 10/27 對照試算後使用者決定 0.5，10/28 起生效
+# group_blend：動能因子混入族群動能（同一 theme_group 其他 AI 股的 20 日報酬平均，不到 group_min_others 檔視為中性）的比重；
+# 混在 60 日均線濾網之後，所以股價跌破均線的股票仍拿得到族群那一半。10/28 研究：8 個 AI 族群內 rank IC +0.071，
+# 現行動能 +0.054，各半 +0.079（docs/research/paper-review-2026-10-28.md）；10/28 對照試算後使用者決定 0.5，10/29 晚上起生效
+momentum: {skip: 5, lookback: 60, ma: 60, blend_20d: 0.5, group_blend: 0.5, group_min_others: 3}
+# new_buy_penalty_sd 0：10/27 研究發現 AI 股 5 日漲幅前 10% 之後 10–20 天反而跑贏（docs/research/kaggle-hf-references-2026-10-27.md）
+# no_new_buy_limit_up_days_5d 6（= 關閉，5 天內不可能漲停 6 天）：10/28 研究發現 5 日內漲停 ≥2 天的股票之後 20 天反而比平均多漲
+# （150 檔 +2.2%、AI 族群 +7.1%，t 1.0–1.3），原本的 2 沒有資料支持（docs/research/paper-review-2026-10-28.md）；10/29 晚上起
+filters: {new_buy_penalty_5d_top_pct: 0.10, new_buy_penalty_sd: 0.0, no_new_buy_limit_up_days_5d: 6,
+          risk_off_no_add_20d_bottom_pct: 0.10, valuation_penalty_top_pct: 0.10, valuation_penalty_sd: 0.5}
+winsorize_z: 3.0
+structure: {core_count: [10, 12], core_weight: [0.03, 0.09], defensive_count: {neutral: [1, 2], risk_off: [3, 5]},
+            tail_weight: [0.008, 0.015], tail_max_lot_pct: 0.01, buy_rank_max: 12, sell_rank_min: 30,
+            shortlist_ai: 30, shortlist_defensive: 10}
+day1: {overlay_high_beta_cap: 0.20, gap_band_with_estimate: 0.05, gap_band_without_estimate: 0.10,
+       f_margin_below_upper: 0.03, exclude_5d_top_pct: 0.10, rescale_threshold: 0.01}
+drawdown: {stage1_dd: 0.08, stage1_cash_max: 0.15, stage2_dd: 0.12, stage2_budget_mult: 0.5}
+active_share: {min: 0.25, min_diff_names: 5, max_age_days: 3, max_swaps: 8}
+tilt_budget:                    # Plan 2
+  prelim: {budget: 0.16, per_name: 0.03, tsmc_per_name: 0.02, max_new: 3, max_new_day1: 4, max_drop: 3}
+  morning_same: {budget: 0.08, per_name: 0.02, max_new: 1, max_drop: 2}
+  morning_change: {budget: 0.16, per_name: 0.03, max_new: 3, max_drop: 3}
+  low_confidence_mult: 0.5
+morning_triggers: {sox_abs: 0.03, tsm_adr_abs: 0.03, txf_night_abs: 0.015, us10y_bp: 15, brent_abs: 0.05,   # Plan 2
+                   nvda_ah_abs: 0.05, tsm_ah_abs: 0.03, ah_max_age_min: 15}   # 11/13 起：盤後相對美股收盤，K 線要在 15 分鐘內
+rank_rule:                      # §6.5 名次規則，第 2 週起；名次決定當天的集中度、beta 目標、換手上限與 stance
+  start: 2026-11-02
+  group_cut: 6                  # 組內第 6 名
+  te_daily: 0.007               # 每日追蹤誤差初值；累積 te_min_days 天後改用我方與第 6 名報酬差的標準差
+                                # 10/27 由 0.012 下修：歷史模擬 354 隊 20–30 檔組合，對第 6 名水準每日 0.46–0.52%
+                                # （近 12 個月 0.62–0.72%），見 docs/research/contest-strategies-2026-10-27.md
+  te_min_days: 10
+  # 11/2 起：目標是「預估最後的第 6 名」＝（第 6 名 − 中位數）× √（24 ÷ 已結算天數）＋（中位數 − 我們）。第 6 名領先
+  # 中位數的幅度約隨 √天數 變大（10/27 模擬）；11/1 的排行榜下 z 從 1.21 變 2.11（docs/research/optimization-2026-10-31.md）
+  project_hurdle: true
+  lag_z: 1.5                    # z > 1.5：明顯落後
+  lead_z: -1.0                  # z < −1：領先有餘裕
+  # 落後：設計的「前 10 大 75–80%」靠核心縮成 8–9 檔、每檔 5–9% 達成（10/24 實測前 10 大 +4～7 個百分點），
+  # 閘門下限維持 top10_min，不把 75% 當硬門檻——演算法落在 74% 時程式版會被擋。
+  # 11/2 起加強版（docs/research/paper-review-2026-10-31.md）：核心每檔 7–9%、尾端固定 0.8%、台積電 12–14%。
+  # 模擬進前 6 的機率約是原落後模式的 1.5–2 倍（11/2 版偏空時不降台積電、不加 beta；11/3 起改成下面的進攻版）
+  # 11/3 起進攻版（docs/superpowers/specs/2026-11-03-lag-offense-design.md）：落後時三種盤勢都用同一組結構（structure），
+  # 盤勢只影響排名；台積電偏空也是 12–14%；不設 beta 目標；高波動股上限 high_vol_cap；回撤減碼關閉；
+  # z < exit_z 才退出（11/13 起 0：預估追上最後的第 6 名才退出，落後時退出會在需要波動時轉保守；原本 0.5）；第一次進入時一次性重建（rebuild：turnover null = 不設上限，只做移到目標所需的交易——11/3 用真實資料
+  # 預演需要 110%，縮到 80% 時舊持股都只賣一部分、檔數卡住買不進新股；重建日不跑 LLM；整個比賽一次，rearm 寫日期可再給一次）；
+  # 加權 5 日跌幅 ≤ crash_review_5d 只發警告、要 Claude 逐檔檢查；重建被整批作廢時，原因在 used_on_void 裡（重建本身造成、
+  # 再做一次多半又作廢，每次作廢都記一個違規天）就算已用，其他原因才歸還（11/3 審查待確認 3，使用者同意）
+  # 11/14 起（使用者同意，Fable 的機率模擬 docs/research/2026-11-16-top6-odds.md，分支 research/top6-odds）：剩 10 天時各種
+  # 結構進前 6 的機率都只有 0.5%–3.5%，越跟著 AI 股波動越高；高波動股上限 7% → 9%（9 檔核心有 8 檔卡在 7%），台積電 12–14% → 5–6%
+  lag: {core_count: [8, 9], core_weight: [0.07, 0.09], min_diff_names: 6, stance: aggressive,
+        tsmc: [0.05, 0.06], tail_weight: 0.008,
+        structure: {cash: [0.015, 0.03], defensive_min: 0.0, high_beta_cap: 0.45, ai_min: 0.80, turnover: 0.15},
+        high_vol_cap: 0.09, exit_z: 0.0, crash_review_5d: -0.08,
+        core_keep: {min_weight: 0.03, max_rank: 18},
+        rebuild: {turnover: null, rearm: null, used_on_void: [insufficient_funds, compliance_fail]}}
+  # 領先：設計是核心 12–14 檔；實測 14 檔會讓偏空的防守池掉到下限以下，所以用 11–13 檔、每檔 3–8%，
+  # 前 10 大下限放寬到 58%（核心變多，集中度本來就會下降）。
+  lead: {top10_min: 0.58, core_count: [11, 13], core_weight: [0.03, 0.08], beta_toward_one: 0.5, turnover: 0.08,
+         stance: neutral}
+# 清晨輪：11/13 起 07:30 開始（原本 05:30；使用者 11/12 決定，看得到美股收盤後 2.5 小時的盤後，見
+# docs/superpowers/specs/2026-11-13-morning-recheck-design.md）；每 5 分鐘等美股資料，最晚 08:00；08:38 以後不送出
+# （11/14 獨立審查 #1：08:40 的核對輪一定看得到最後送出的版本；原本 08:50）
+morning: {ready_until: "08:00", poll_s: 300, last_submit: "08:38"}
+morning_events:                 # 清晨輪的事件日，寫美國當地日期（= 清晨輪的 expected_us）；2026-10-24 逐筆查官方來源
+  - {date: 2026-10-28, label: FOMC 利率決議}     # https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm （10/27-28 會議）
+  - {date: 2026-10-28, label: 微軟財報}          # https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1 （盤後）
+  - {date: 2026-10-28, label: Alphabet 財報}     # https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Date-of-Third-Quarter-2026-Financial-Results-Conference-Call-2026-8tpGZsLS6v/default.aspx
+  - {date: 2026-10-29, label: Amazon 財報}       # https://ir.aboutamazon.com/events/event-details/2026/Q3-2026-Amazoncom-Inc-Earnings-Conference-Call/default.aspx
+  - {date: 2026-11-02, label: Apple 財報}        # Apple IR 的公告頁讀不到，轉引 https://macdailynews.com/2026/10/07/apple-to-report-q426-earnings-on-monday-november-2nd/
+  - {date: 2026-11-04, label: 美國期中選舉結果}   # 11/3 投票：https://www.fec.gov/introduction-campaign-finance/election-results-and-voting-information/ （2026-10-28 查）；計票在台灣 11/4 白天，美股 11/4 才反映結果，所以列 11/4，由 11/5 清晨輪重新判斷
+  - {date: 2026-11-11, label: MSCI 11 月指數調整公布}   # https://www.msci.com/eqb/pressreleases/archive/ir_dates.pdf （2026-08-12 新聞稿）
+  - {date: 2026-11-17, label: NVIDIA 財報}       # https://nvidianews.nvidia.com/news/nvidia-sets-conference-call-for-third-quarter-financial-results-6928873 （盤後，台灣 11/18 約 05:20；2026-10-31 查）
+# Meta 在 2026-10-21 就公布了第三季財報（比賽開始前，不列）：https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-to-Announce-Third-Quarter-2026-Results/default.aspx
+asia_events:                    # 亞洲事件行事曆：台灣日期、台灣時間；資料包列出 as-of 日到交易日後 3 個交易日內的事件（evt.asia），只有日期、不抓數字，也不觸發清晨輪（都在 07:30 之後或週末）
+  checked: 2026-10-31
+  events:
+    - {date: 2026-11-01, time: "08:00", label: 南韓 10 月出口（全月）, url: "https://www.motir.go.kr/"}       # 產業通商部每月 1 日首爾 09:00 公布，週末照常（2025-11-01 週六）：https://www.bloomberg.com/news/articles/2025-11-01/s-korea-s-exports-gain-steam-despite-us-tariffs-holiday-effect
+    - {date: 2026-11-11, time: "08:00", label: 南韓 11 月 1–10 日出口, url: "https://www.customs.go.kr/english/main.do"}   # 關稅廳 11 日公布，逢週末順延（10/11 週日 → 10/12）：https://www.koreatimes.co.kr/economy/20261012/exports-double-in-first-10-days-of-october-on-chips
+    - {date: 2026-11-23, time: "08:00", label: 南韓 11 月 1–20 日出口, url: "https://www.customs.go.kr/english/main.do"}   # 21 日公布（10/21：https://www.koreatimes.co.kr/economy/20261021/exports-double-in-1st-20-days-of-october-on-robust-chip-shipments）；11/21 週六，順延到 11/23

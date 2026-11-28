@@ -1,0 +1,8 @@
+# 競賽入口網站的自動化（設計文件 §5.6；Plan 2 Task 1–5）
+base_url: https://fundaiagent.esun-ai-challenge.tw
+profile_dir: C:/etf_agent_cfg/portal_profile   # Playwright 的持久化使用者資料夾：手動登入一次，排程沿用
+team_internal_id: "210"                       # 資料包下載的檔名用內部編號（DataPack_210_<日期>.json）
+enabled: true            # false：排程退回 Plan 1 的手動下載與上傳
+auto_submit: true        # false：只上傳讀檢核，不按送出
+max_submissions_per_round: 3
+timeouts: {navigation_s: 60, autoupload_s: 3, result_s: 90, verify_s: 60, login_s: 20}   # login_s：網頁載入後等它用存下的登入換到工作階段

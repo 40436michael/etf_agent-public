@@ -1,0 +1,122 @@
+TW days 2024-10-21..2026-10-22 (488); returns from Yahoo adjusted closes; TW stocks aligned to ^TWII days.
+Daily: target = TW group return on day t+1. Base model = US peer's last session before t+1 + TW group on day t.
+  same = corr(TW group day t, KR/JP peer same calendar day) | lead = corr(TW t+1, peer's last session before t+1)
+  dR2 = R2 gain from adding the KR/JP peer to the base model | t = its t-stat (plain OLS)
+Weekly: non-overlapping 5-day blocks; target = next 5 TW days; predictors = trailing 5 sessions of each series.
+
+## 大盤 ^TWII | US peer ^SOX
+  daily base: n=486 R2=0.301 | corr(US→TW t+1)=+0.55 t=+14.4 | corr(TW t→t+1)=+0.02
+  weekly base: n=96 R2=0.051 | t(US 5d)=+1.9 t(TW 5d)=-2.0
+  ^KS11      same=+0.66 lead=+0.09 | daily dR2=+0.000 t=-0.5 | weekly dR2=+0.000 t=-0.1 (n=96)
+  ^N225      same=+0.71 lead=+0.05 | daily dR2=+0.000 t=+0.5 | weekly dR2=+0.017 t=+1.3 (n=96)
+
+## 台積電 2330 | US peer TSM
+  daily base: n=484 R2=0.287 | corr(US→TW t+1)=+0.50 t=+13.8 | corr(TW t→t+1)=-0.06
+  weekly base: n=96 R2=0.016 | t(US 5d)=+1.1 t(TW 5d)=-1.1
+  ^KS11      same=+0.52 lead=+0.06 | daily dR2=+0.005 t=+1.9 | weekly dR2=+0.003 t=+0.5 (n=96)
+  ^N225      same=+0.60 lead=+0.03 | daily dR2=+0.010 t=+2.6 | weekly dR2=+0.033 t=+1.8 (n=96)
+  8035.T     same=+0.52 lead=+0.04 | daily dR2=+0.007 t=+2.2 | weekly dR2=+0.001 t=+0.3 (n=96)
+
+## 記憶體 7 檔 | US peer MU
+  daily base: n=484 R2=0.163 | corr(US→TW t+1)=+0.40 t=+9.4 | corr(TW t→t+1)=+0.10
+  weekly base: n=96 R2=0.038 | t(US 5d)=+1.7 t(TW 5d)=-1.6
+  000660.KS  same=+0.55 lead=+0.17 | daily dR2=+0.002 t=+1.1 | weekly dR2=+0.003 t=-0.5 (n=96)
+  005930.KS  same=+0.53 lead=+0.12 | daily dR2=+0.001 t=+0.7 | weekly dR2=+0.013 t=-1.1 (n=96)
+  285A.T     same=+0.54 lead=+0.09 | daily dR2=+0.000 t=+0.1 | weekly dR2=+0.022 t=+1.4 (n=87)
+
+## 測試介面與設備 14 檔 | US peer ^SOX
+  daily base: n=484 R2=0.217 | corr(US→TW t+1)=+0.46 t=+11.4 | corr(TW t→t+1)=+0.08
+  weekly base: n=96 R2=0.033 | t(US 5d)=+0.9 t(TW 5d)=-1.8
+  6857.T     same=+0.51 lead=+0.07 | daily dR2=+0.001 t=-0.7 | weekly dR2=+0.006 t=+0.7 (n=96)
+  8035.T     same=+0.50 lead=+0.07 | daily dR2=+0.000 t=-0.4 | weekly dR2=+0.020 t=-1.4 (n=96)
+  6146.T     same=+0.51 lead=+0.06 | daily dR2=+0.000 t=+0.0 | weekly dR2=+0.000 t=-0.0 (n=96)
+  042700.KS  same=+0.44 lead=+0.08 | daily dR2=+0.000 t=-0.3 | weekly dR2=+0.005 t=+0.7 (n=96)
+  058470.KQ  same=+0.39 lead=+0.07 | daily dR2=+0.001 t=-0.6 | weekly dR2=+0.001 t=+0.3 (n=96)
+
+## PCB/CCL/載板 13 檔 | US peer NVDA
+  daily base: n=484 R2=0.086 | corr(US→TW t+1)=+0.28 t=+6.1 | corr(TW t→t+1)=+0.12
+  weekly base: n=96 R2=0.047 | t(US 5d)=+1.3 t(TW 5d)=-2.0
+  4062.T     same=+0.53 lead=+0.14 | daily dR2=+0.005 t=+1.6 | weekly dR2=+0.000 t=+0.1 (n=96)
+  009150.KS  same=+0.49 lead=+0.17 | daily dR2=+0.012 t=+2.6 | weekly dR2=+0.000 t=+0.0 (n=96)
+  3110.T     same=+0.43 lead=+0.13 | daily dR2=+0.008 t=+2.0 | weekly dR2=+0.002 t=+0.4 (n=96)
+  007660.KS  same=+0.44 lead=+0.15 | daily dR2=+0.006 t=+1.8 | weekly dR2=+0.002 t=-0.4 (n=96)
+  5706.T     same=+0.53 lead=+0.12 | daily dR2=+0.003 t=+1.3 | weekly dR2=+0.000 t=-0.2 (n=96)
+
+## 網通與光通訊 10 檔 | US peer ANET
+  daily base: n=484 R2=0.075 | corr(US→TW t+1)=+0.27 t=+5.9 | corr(TW t→t+1)=+0.09
+  weekly base: n=96 R2=0.069 | t(US 5d)=+1.7 t(TW 5d)=-2.5
+  5803.T     same=+0.45 lead=+0.08 | daily dR2=+0.000 t=+0.3 | weekly dR2=+0.005 t=-0.7 (n=96)
+  5801.T     same=+0.49 lead=+0.06 | daily dR2=+0.000 t=-0.3 | weekly dR2=+0.024 t=+1.6 (n=96)
+  5802.T     same=+0.46 lead=+0.09 | daily dR2=+0.001 t=+0.6 | weekly dR2=+0.002 t=+0.5 (n=96)
+
+## 散熱與電源 9 檔 | US peer VRT
+  daily base: n=484 R2=0.112 | corr(US→TW t+1)=+0.33 t=+7.7 | corr(TW t→t+1)=+0.05
+  weekly base: n=96 R2=0.027 | t(US 5d)=+0.5 t(TW 5d)=-1.6
+  267260.KS  same=+0.48 lead=+0.07 | daily dR2=+0.001 t=+0.7 | weekly dR2=+0.000 t=-0.0 (n=96)
+  010120.KS  same=+0.42 lead=+0.10 | daily dR2=+0.003 t=+1.2 | weekly dR2=+0.001 t=+0.3 (n=96)
+  298040.KS  same=+0.43 lead=+0.10 | daily dR2=+0.003 t=+1.2 | weekly dR2=+0.001 t=+0.3 (n=96)
+  6501.T     same=+0.35 lead=+0.06 | daily dR2=+0.003 t=+1.4 | weekly dR2=+0.009 t=+0.9 (n=96)
+
+## 被動元件 2327 | US peer ^SOX
+  daily base: n=484 R2=0.109 | corr(US→TW t+1)=+0.32 t=+7.3 | corr(TW t→t+1)=+0.10
+  weekly base: n=96 R2=0.023 | t(US 5d)=+0.8 t(TW 5d)=+0.5
+  6981.T     same=+0.59 lead=+0.12 | daily dR2=+0.001 t=+0.9 | weekly dR2=+0.004 t=+0.6 (n=96)
+  009150.KS  same=+0.51 lead=+0.18 | daily dR2=+0.013 t=+2.7 | weekly dR2=+0.000 t=+0.2 (n=96)
+
+## 矽晶圓 3 檔 | US peer ^SOX
+  daily base: n=484 R2=0.135 | corr(US→TW t+1)=+0.34 t=+7.7 | corr(TW t→t+1)=+0.17
+  weekly base: n=96 R2=0.006 | t(US 5d)=+0.6 t(TW 5d)=-0.6
+  4063.T     same=+0.38 lead=+0.09 | daily dR2=+0.003 t=+1.2 | weekly dR2=+0.015 t=-1.2 (n=96)
+  3436.T     same=+0.58 lead=+0.17 | daily dR2=+0.005 t=+1.6 | weekly dR2=+0.006 t=-0.8 (n=96)
+
+## ASIC 3443/3661 | US peer AVGO
+  daily base: n=484 R2=0.094 | corr(US→TW t+1)=+0.30 t=+6.6 | corr(TW t→t+1)=+0.10
+  weekly base: n=96 R2=0.032 | t(US 5d)=+1.7 t(TW 5d)=-0.9
+  6526.T     same=+0.39 lead=+0.07 | daily dR2=+0.001 t=+0.7 | weekly dR2=+0.027 t=-1.6 (n=96)
+
+## Worst 8 TAIEX days: same-day KOSPI / Nikkei, prior US session SOX, USD/JPY 5-session change before
+  2025-04-07 TAIEX -9.70% | KOSPI -5.57% | Nikkei -7.83% | SOX(2025-04-04) -7.60% | USDJPY 5d -3.06%
+  2026-07-17 TAIEX -6.47% (KR/JP closed)
+  2025-04-09 TAIEX -5.79% | KOSPI -1.74% | Nikkei -3.93% | SOX(2025-04-08) -3.57% | USDJPY 5d -1.42%
+  2026-07-28 TAIEX -4.65% | KOSPI -10.84% | Nikkei -3.95% | SOX(2026-07-27) -2.23% | USDJPY 5d +0.68%
+  2026-03-09 TAIEX -4.43% | KOSPI -5.96% | Nikkei -5.20% | SOX(2026-03-06) -3.93% | USDJPY 5d +1.07%
+  2026-03-04 TAIEX -4.35% | KOSPI -12.06% | Nikkei -3.61% | SOX(2026-03-03) -4.58% | USDJPY 5d +1.70%
+  2025-03-31 TAIEX -4.20% | KOSPI -3.00% | Nikkei -4.05% | SOX(2025-03-28) -2.95% | USDJPY 5d +1.51%
+  2025-04-08 TAIEX -4.02% | KOSPI +0.26% | Nikkei +6.03% | SOX(2025-04-07) +2.70% | USDJPY 5d -2.80%
+
+## Weekdays TW was closed but KOSPI or Nikkei traded (KR/JP moves TW had not priced yet)
+  2024-10-31 KOSPI -1.45% Nikkei -0.50% -> TW next 2024-11-01: -0.18%
+  2025-01-23 KOSPI -1.24% Nikkei +0.79% -> TW next 2025-02-03: -3.53%
+  2025-01-24 KOSPI +0.85% Nikkei -0.07% -> TW next 2025-02-03: -3.53%
+  2025-01-27 KOSPI +nan% Nikkei -0.92% -> TW next 2025-02-03: -3.53%
+  2025-01-28 KOSPI +nan% Nikkei -1.39% -> TW next 2025-02-03: -3.53%
+  2025-01-29 KOSPI +nan% Nikkei +1.02% -> TW next 2025-02-03: -3.53%
+  2025-01-30 KOSPI +nan% Nikkei +0.25% -> TW next 2025-02-03: -3.53%
+  2025-01-31 KOSPI -0.77% Nikkei +0.15% -> TW next 2025-02-03: -3.53%
+  2025-02-28 KOSPI -3.39% Nikkei -2.88% -> TW next 2025-03-03: -1.29%
+  2025-04-03 KOSPI -0.76% Nikkei -2.77% -> TW next 2025-04-07: -9.70%
+  2025-04-04 KOSPI -0.86% Nikkei -2.75% -> TW next 2025-04-07: -9.70%
+  2025-05-01 KOSPI +nan% Nikkei +1.13% -> TW next 2025-05-02: +2.73%
+  2025-05-30 KOSPI -0.84% Nikkei -1.22% -> TW next 2025-06-02: -1.61%
+  2025-09-29 KOSPI +1.33% Nikkei -0.69% -> TW next 2025-09-30: +0.94%
+  2025-10-06 KOSPI +nan% Nikkei +4.75% -> TW next 2025-10-07: +1.68%
+  2025-10-10 KOSPI +1.73% Nikkei -1.01% -> TW next 2025-10-13: -1.39%
+  2025-10-24 KOSPI +2.50% Nikkei +1.35% -> TW next 2025-10-27: +1.68%
+  2025-12-25 KOSPI +nan% Nikkei +0.13% -> TW next 2025-12-26: +0.65%
+  2026-02-12 KOSPI +3.13% Nikkei -0.02% -> TW next 2026-02-23: +0.50%
+  2026-02-13 KOSPI -0.28% Nikkei -1.21% -> TW next 2026-02-23: +0.50%
+  2026-02-16 KOSPI +nan% Nikkei -0.24% -> TW next 2026-02-23: +0.50%
+  2026-02-17 KOSPI +nan% Nikkei -0.42% -> TW next 2026-02-23: +0.50%
+  2026-02-18 KOSPI +nan% Nikkei +1.02% -> TW next 2026-02-23: +0.50%
+  2026-02-19 KOSPI +3.09% Nikkei +0.57% -> TW next 2026-02-23: +0.50%
+  2026-02-20 KOSPI +2.31% Nikkei -1.12% -> TW next 2026-02-23: +0.50%
+  2026-02-27 KOSPI -1.00% Nikkei +0.16% -> TW next 2026-03-02: -0.90%
+  2026-04-03 KOSPI +2.74% Nikkei +1.26% -> TW next 2026-04-07: +2.02%
+  2026-04-06 KOSPI +1.36% Nikkei +0.55% -> TW next 2026-04-07: +2.02%
+  2026-05-01 KOSPI +nan% Nikkei +0.38% -> TW next 2026-05-04: +4.57%
+  2026-06-19 KOSPI -0.13% Nikkei +0.28% -> TW next 2026-06-22: +2.75%
+  2026-07-10 KOSPI +2.52% Nikkei +1.20% -> TW next 2026-07-13: +0.06%
+  2026-09-25 KOSPI +nan% Nikkei +1.30% -> TW next 2026-09-29: -0.82%
+  2026-09-28 KOSPI -2.70% Nikkei -0.73% -> TW next 2026-09-29: -0.82%
+  2026-10-09 KOSPI +nan% Nikkei -0.02% -> TW next 2026-10-12: -0.02%
+  2026-10-23 KOSPI +0.30% Nikkei -0.34% -> TW next None: +nan%

@@ -1,0 +1,25 @@
+# 競賽規則常數（來源：競賽重點整理 §3–4、D-Plan 撰寫指南、schema v4.3）
+holdings: {min: 20, max: 30}
+weight_cap: {default: 0.10, "2330": 0.25}
+cash_ratio: {min: 0.0, max: 0.25}
+lot_size: 1000
+fee_rate: 0.001425
+sell_tax_rate: 0.003
+posture_hold_tolerance: 0.02
+passive_overweight_grace_days: 5
+active_share: {min: 0.15, consecutive_days: 2, top_n: 15}
+submission: {window_open: "19:30", deadline: "08:55", max_per_day: 25}
+schema_caps: {sources: 50, observations: 100, inferences: 60, decisions: 60, no_trade_decisions: 30,
+              orders: 60, basis_refs: 10, premise_refs: 10, source_ref: 10, inference_refs: 8,
+              reason_refs: 5, funding_for: 5, logic: [20, 1000], counter_evidence_max: 500, statement: [5, 500]}
+datapack_source: {url: "https://fundaiagent.esun-ai-challenge.tw/docs", authority: other, name: "競賽後台資料包"}
+# 只做參考；交易日一律以資料包 trade_date 與平台窗口為準
+trading_days: [2026-10-27, 2026-10-28, 2026-10-29, 2026-10-30, 2026-11-02, 2026-11-03, 2026-11-04, 2026-11-05,
+               2026-11-06, 2026-11-09, 2026-11-10, 2026-11-11, 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17,
+               2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27]
+us_close_tpe: [{from: 2026-10-27, to: 2026-11-02, time: "04:00"}, {from: 2026-11-03, to: 2026-11-30, time: "05:00"}]
+us_holidays: [2026-11-26]
+# 2026/9/11 證交所揭露（玉山挑戰賽_主動型ETF列表_v1.pdf），共 30 檔
+active_etfs: ["00980A", "00982A", "00981A", "00983A", "00984A", "00985A", "00986A", "00989A", "00988A", "00991A",
+              "00990A", "00987A", "00992A", "00994A", "00995A", "00993A", "00996A", "00400A", "00401A", "00997A",
+              "00999A", "00403A", "00402A", "00404A", "00405A", "00406A", "00407A", "00408A", "00410A", "00409A"]

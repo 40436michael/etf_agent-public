@@ -1,0 +1,98 @@
+full test period, every day (should match nn_ic_output.txt):
+  mom20                            IC20 +0.033 (t 0.6), 211 days
+  current momentum                 IC20 +0.056 (t 0.8), 211 days
+  group momentum (leave-one-out)   IC20 +0.088 (t 1.6), 211 days
+  current + group (0.5/0.5)        IC20 +0.090 (t 1.3), 211 days
+  400-day mean reversal            IC20 -0.061 (t -1.3), 211 days
+  120-day mean reversal            IC20 -0.058 (t -1.1), 211 days
+full test period by quarter, every day (only about 3 non-overlapping 20-day windows a quarter):
+  mom20                            2025Q4 +0.04 (38d), 2026Q1 +0.17 (55d), 2026Q2 +0.06 (61d), 2026Q3 -0.13 (57d)
+  current momentum                 2025Q4 +0.15 (38d), 2026Q1 +0.24 (55d), 2026Q2 -0.03 (61d), 2026Q3 -0.08 (57d)
+  group momentum (leave-one-out)   2025Q4 +0.16 (38d), 2026Q1 +0.22 (55d), 2026Q2 +0.11 (61d), 2026Q3 -0.11 (57d)
+  current + group (0.5/0.5)        2025Q4 +0.19 (38d), 2026Q1 +0.28 (55d), 2026Q2 +0.04 (61d), 2026Q3 -0.11 (57d)
+  400-day mean reversal            2025Q4 -0.19 (38d), 2026Q1 -0.27 (55d), 2026Q2 +0.14 (61d), 2026Q3 +0.02 (57d)
+  120-day mean reversal            2025Q4 -0.21 (38d), 2026Q1 -0.28 (55d), 2026Q2 +0.10 (61d), 2026Q3 +0.08 (57d)
+
+Kronos-small 400: 43 days (2025-11-07..2026-09-18), 6,166 rows, about 143 stocks a day; t from every 4th day
+  Kronos (forecast 20-day return)      IC20 -0.070 (t -1.5); days with IC > 0: 30%
+  Kronos (close in 20 days vs today)   IC20 -0.066 (t -1.3); days with IC > 0: 28%
+  mom20                                IC20 +0.024 (t 0.6); days with IC > 0: 67%
+  current momentum                     IC20 +0.056 (t 0.8); days with IC > 0: 65%
+  group momentum (leave-one-out)       IC20 +0.075 (t 1.5); days with IC > 0: 58%
+  current + group (0.5/0.5)            IC20 +0.082 (t 1.2); days with IC > 0: 63%
+  400-day mean reversal                IC20 -0.060 (t -1.2); days with IC > 0: 30%
+  group + Kronos (0.5/0.5)             IC20 -0.015 (t -0.5); days with IC > 0: 42%
+  current + group + Kronos (1/3 each)  IC20 +0.042 (t 0.4); days with IC > 0: 60%
+  Kronos with the 400-day mean reversal regressed out IC20 -0.048 (t -1.4); days with IC > 0: 40%
+  by quarter, Kronos (forecast 20-day return): 2025Q4 -0.20 (8d), 2026Q1 -0.26 (11d), 2026Q2 +0.10 (12d), 2026Q3 +0.02 (12d)
+  by quarter, 400-day mean reversal: 2025Q4 -0.20 (8d), 2026Q1 -0.28 (11d), 2026Q2 +0.14 (12d), 2026Q3 +0.03 (12d)
+  by quarter, current + group (0.5/0.5): 2025Q4 +0.19 (8d), 2026Q1 +0.28 (11d), 2026Q2 +0.03 (12d), 2026Q3 -0.12 (12d)
+  sample half A vs half B, mean daily rank corr 0.79 -> reliability of the 2-sample average 0.88
+  rank corr of Kronos with mom20: -0.37
+  rank corr of Kronos with current momentum: -0.56
+  rank corr of Kronos with group momentum (leave-one-out): -0.20
+  rank corr of Kronos with 400-day mean reversal: +0.84
+  forecast 20-day return across stocks: median -15.8%, 10th..90th pct -53.9%..+2.3%
+
+Kronos-base 400: 43 days (2025-11-07..2026-09-18), 6,166 rows, about 143 stocks a day; t from every 4th day
+  Kronos (forecast 20-day return)      IC20 -0.083 (t -1.7); days with IC > 0: 30%
+  Kronos (close in 20 days vs today)   IC20 -0.066 (t -1.2); days with IC > 0: 30%
+  mom20                                IC20 +0.024 (t 0.6); days with IC > 0: 67%
+  current momentum                     IC20 +0.056 (t 0.8); days with IC > 0: 65%
+  group momentum (leave-one-out)       IC20 +0.075 (t 1.5); days with IC > 0: 58%
+  current + group (0.5/0.5)            IC20 +0.082 (t 1.2); days with IC > 0: 63%
+  400-day mean reversal                IC20 -0.060 (t -1.2); days with IC > 0: 30%
+  group + Kronos (0.5/0.5)             IC20 -0.020 (t -0.2); days with IC > 0: 44%
+  current + group + Kronos (1/3 each)  IC20 +0.027 (t 0.4); days with IC > 0: 56%
+  Kronos with the 400-day mean reversal regressed out IC20 -0.044 (t -1.3); days with IC > 0: 40%
+  by quarter, Kronos (forecast 20-day return): 2025Q4 -0.22 (8d), 2026Q1 -0.20 (11d), 2026Q2 +0.04 (12d), 2026Q3 -0.00 (12d)
+  by quarter, 400-day mean reversal: 2025Q4 -0.20 (8d), 2026Q1 -0.28 (11d), 2026Q2 +0.14 (12d), 2026Q3 +0.03 (12d)
+  by quarter, current + group (0.5/0.5): 2025Q4 +0.19 (8d), 2026Q1 +0.28 (11d), 2026Q2 +0.03 (12d), 2026Q3 -0.12 (12d)
+  sample half A vs half B, mean daily rank corr 0.77 -> reliability of the 2-sample average 0.87
+  rank corr of Kronos with mom20: -0.26
+  rank corr of Kronos with current momentum: -0.39
+  rank corr of Kronos with group momentum (leave-one-out): -0.19
+  rank corr of Kronos with 400-day mean reversal: +0.79
+  forecast 20-day return across stocks: median -16.3%, 10th..90th pct -52.6%..+7.9%
+
+Kronos-small 120: 43 days (2025-11-07..2026-09-18), 6,241 rows, about 145 stocks a day; t from every 4th day
+  Kronos (forecast 20-day return)      IC20 -0.056 (t -1.3); days with IC > 0: 35%
+  Kronos (close in 20 days vs today)   IC20 -0.054 (t -1.4); days with IC > 0: 35%
+  mom20                                IC20 +0.023 (t 0.6); days with IC > 0: 67%
+  current momentum                     IC20 +0.055 (t 0.8); days with IC > 0: 63%
+  group momentum (leave-one-out)       IC20 +0.077 (t 1.6); days with IC > 0: 58%
+  current + group (0.5/0.5)            IC20 +0.083 (t 1.3); days with IC > 0: 63%
+  120-day mean reversal                IC20 -0.060 (t -1.1); days with IC > 0: 35%
+  group + Kronos (0.5/0.5)             IC20 +0.007 (t -0.5); days with IC > 0: 51%
+  current + group + Kronos (1/3 each)  IC20 +0.061 (t 0.6); days with IC > 0: 63%
+  Kronos with the 120-day mean reversal regressed out IC20 +0.012 (t -0.4); days with IC > 0: 51%
+  by quarter, Kronos (forecast 20-day return): 2025Q4 -0.17 (8d), 2026Q1 -0.26 (11d), 2026Q2 +0.09 (12d), 2026Q3 +0.06 (12d)
+  by quarter, 120-day mean reversal: 2025Q4 -0.21 (8d), 2026Q1 -0.28 (11d), 2026Q2 +0.11 (12d), 2026Q3 +0.08 (12d)
+  by quarter, current + group (0.5/0.5): 2025Q4 +0.20 (8d), 2026Q1 +0.28 (11d), 2026Q2 +0.03 (12d), 2026Q3 -0.12 (12d)
+  sample half A vs half B, mean daily rank corr 0.78 -> reliability of the 2-sample average 0.88
+  rank corr of Kronos with mom20: -0.58
+  rank corr of Kronos with current momentum: -0.77
+  rank corr of Kronos with group momentum (leave-one-out): -0.24
+  rank corr of Kronos with 120-day mean reversal: +0.85
+  forecast 20-day return across stocks: median -10.1%, 10th..90th pct -45.7%..+5.4%
+
+Kronos-base 120: 43 days (2025-11-07..2026-09-18), 6,241 rows, about 145 stocks a day; t from every 4th day
+  Kronos (forecast 20-day return)      IC20 -0.059 (t -1.1); days with IC > 0: 37%
+  Kronos (close in 20 days vs today)   IC20 -0.061 (t -1.2); days with IC > 0: 35%
+  mom20                                IC20 +0.023 (t 0.6); days with IC > 0: 67%
+  current momentum                     IC20 +0.055 (t 0.8); days with IC > 0: 63%
+  group momentum (leave-one-out)       IC20 +0.077 (t 1.6); days with IC > 0: 58%
+  current + group (0.5/0.5)            IC20 +0.083 (t 1.3); days with IC > 0: 63%
+  120-day mean reversal                IC20 -0.060 (t -1.1); days with IC > 0: 35%
+  group + Kronos (0.5/0.5)             IC20 +0.005 (t -0.0); days with IC > 0: 51%
+  current + group + Kronos (1/3 each)  IC20 +0.059 (t 0.7); days with IC > 0: 58%
+  Kronos with the 120-day mean reversal regressed out IC20 +0.007 (t -0.3); days with IC > 0: 47%
+  by quarter, Kronos (forecast 20-day return): 2025Q4 -0.19 (8d), 2026Q1 -0.28 (11d), 2026Q2 +0.09 (12d), 2026Q3 +0.08 (12d)
+  by quarter, 120-day mean reversal: 2025Q4 -0.21 (8d), 2026Q1 -0.28 (11d), 2026Q2 +0.11 (12d), 2026Q3 +0.08 (12d)
+  by quarter, current + group (0.5/0.5): 2025Q4 +0.20 (8d), 2026Q1 +0.28 (11d), 2026Q2 +0.03 (12d), 2026Q3 -0.12 (12d)
+  sample half A vs half B, mean daily rank corr 0.88 -> reliability of the 2-sample average 0.94
+  rank corr of Kronos with mom20: -0.63
+  rank corr of Kronos with current momentum: -0.82
+  rank corr of Kronos with group momentum (leave-one-out): -0.26
+  rank corr of Kronos with 120-day mean reversal: +0.93
+  forecast 20-day return across stocks: median -12.3%, 10th..90th pct -43.1%..+10.6%

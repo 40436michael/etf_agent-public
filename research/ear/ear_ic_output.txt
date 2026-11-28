@@ -1,0 +1,28 @@
+events with a call in the filing window: 1067 over 12 quarters (2023Q3..2026Q2); with a SUE: 1046; AI names 675
+
+all 150: 12 quarters with 12+ names, 1046 events, median 80 a quarter
+  SUE (what the agent uses)              IC +0.034 (t 0.6), quarters > 0: 58%
+  EAR (3-day reaction)                   IC +0.029 (t 0.9), quarters > 0: 50%
+  SUE + EAR (rank average)               IC +0.036 (t 0.6), quarters > 0: 42%
+  20 days before the release (context)   IC +0.002 (t 0.0), quarters > 0: 42%
+  rank corr of EAR with SUE: +0.14
+  by quarter (n, SUE, EAR, both): 2023Q3 51 -0.29 -0.08 -0.29; 2023Q4 104 -0.07 -0.05 -0.11; 2024Q1 80 -0.09 +0.05 +0.01; 2024Q2 69 +0.05 +0.08 +0.09; 2024Q3 80 +0.25 +0.20 +0.30; 2024Q4 119 -0.12 +0.05 -0.06; 2025Q1 95 +0.34 +0.11 +0.28; 2025Q2 76 -0.06 -0.03 -0.06; 2025Q3 94 +0.05 -0.09 -0.03; 2025Q4 121 +0.34 +0.24 +0.38; 2026Q1 81 +0.01 -0.02 -0.01; 2026Q2 76 +0.01 -0.10 -0.08
+  EAR top third minus bottom third, next 20 days vs TAIEX: +0.94% (t 0.9, quarters > 0: 67%)
+
+AI core + related (where the agent's z-scores live): 12 quarters with 12+ names, 659 events, median 54 a quarter
+  SUE (what the agent uses)              IC +0.004 (t 0.1), quarters > 0: 50%
+  EAR (3-day reaction)                   IC +0.020 (t 0.4), quarters > 0: 42%
+  SUE + EAR (rank average)               IC +0.004 (t 0.1), quarters > 0: 42%
+  20 days before the release (context)   IC +0.010 (t 0.2), quarters > 0: 67%
+  rank corr of EAR with SUE: +0.16
+  by quarter (n, SUE, EAR, both): 2023Q3 30 -0.34 -0.09 -0.35; 2023Q4 63 -0.07 -0.01 -0.07; 2024Q1 47 -0.20 -0.12 -0.21; 2024Q2 48 +0.09 +0.04 +0.09; 2024Q3 55 +0.11 +0.24 +0.22; 2024Q4 70 -0.11 +0.18 +0.07; 2025Q1 60 +0.34 +0.21 +0.33; 2025Q2 50 -0.06 -0.06 -0.07; 2025Q3 61 +0.05 -0.14 -0.06; 2025Q4 71 +0.26 +0.25 +0.33; 2026Q1 50 -0.06 -0.10 -0.13; 2026Q2 54 +0.04 -0.18 -0.08
+  EAR top third minus bottom third, next 20 days vs TAIEX: +0.02% (t 0.0, quarters > 0: 58%)
+
+all 150, 2025Q1 on: 6 quarters with 12+ names, 543 events, median 88 a quarter
+  SUE (what the agent uses)              IC +0.115 (t 1.5), quarters > 0: 83%
+  EAR (3-day reaction)                   IC +0.017 (t 0.3), quarters > 0: 33%
+  SUE + EAR (rank average)               IC +0.080 (t 1.0), quarters > 0: 33%
+  20 days before the release (context)   IC +0.050 (t 0.6), quarters > 0: 67%
+  rank corr of EAR with SUE: +0.22
+  by quarter (n, SUE, EAR, both): 2025Q1 95 +0.34 +0.11 +0.28; 2025Q2 76 -0.06 -0.03 -0.06; 2025Q3 94 +0.05 -0.09 -0.03; 2025Q4 121 +0.34 +0.24 +0.38; 2026Q1 81 +0.01 -0.02 -0.01; 2026Q2 76 +0.01 -0.10 -0.08
+  EAR top third minus bottom third, next 20 days vs TAIEX: +0.89% (t 0.5, quarters > 0: 50%)

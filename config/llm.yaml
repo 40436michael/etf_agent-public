@@ -1,0 +1,15 @@
+# claude -p 的設定（設計文件 §5.3）
+exe: C:/etf_agent_bin/claude-2.1.308.exe
+config_dir: C:/etf_agent_cfg/claude
+work_dir: C:/etf_agent_data/work          # 不能在使用者家目錄下：C:\Users\<user> 有 .claude\
+model: claude-opus-5-5
+effort: medium
+fallback_model: claude-sonnet-5-5
+max_turns: 6
+system_prompt_flag: --system-prompt-file  # 實測不行就改 --append-system-prompt-file
+tools_value: ""                           # 實測不行就改 Read，並加 blockReadsOutsideWorkingDirectories
+timeouts: {prelim: 900, final: 600, strategy_doc: 600}
+token_secret: CLAUDE_CODE_OAUTH_TOKEN
+enabled: true                             # LLM 版（Plan 2）；false 時只送程式版
+enabled_from: 2026-10-27                  # 交易日從這天起跑 LLM 版；10/24 乾跑 3 次都一次通過，依 §9 提前到第一天（docs/llm-dryrun-2026-10-24.md）
+max_resumes: 2                            # 閘門退回時用 --resume 回饋的次數上限（§4.1）

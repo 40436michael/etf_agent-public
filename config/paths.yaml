@@ -1,0 +1,2 @@
+# 共用資料夾：runs、inbox、outbox、history、snapshots、memory、work 都在這底下（不在使用者家目錄）
+data_dir: C:/etf_agent_data
